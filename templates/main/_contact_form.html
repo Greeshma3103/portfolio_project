@@ -1,0 +1,29 @@
+<form class="contact-form" method="post" action="{% url 'contact' %}" novalidate>
+    {% csrf_token %}
+    {% if contact_form.non_field_errors %}
+        <div class="form-errors" role="alert">{{ contact_form.non_field_errors }}</div>
+    {% endif %}
+    <div class="form-row">
+        <div class="field">
+            <label for="{{ contact_form.full_name.id_for_label }}">Full name</label>
+            {{ contact_form.full_name }}
+            {% for error in contact_form.full_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        <div class="field">
+            <label for="{{ contact_form.email.id_for_label }}">Email address</label>
+            {{ contact_form.email }}
+            {% for error in contact_form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+    </div>
+    <div class="field">
+        <label for="{{ contact_form.subject.id_for_label }}">Subject</label>
+        {{ contact_form.subject }}
+        {% for error in contact_form.subject.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+    </div>
+    <div class="field">
+        <label for="{{ contact_form.message.id_for_label }}">Your message</label>
+        {{ contact_form.message }}
+        {% for error in contact_form.message.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+    </div>
+    <button class="button button-primary submit-button" type="submit">Send message <span aria-hidden="true">↗</span></button>
+</form>

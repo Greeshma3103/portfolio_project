@@ -1,0 +1,13 @@
+{% extends "main/base.html" %}
+{% block title %}Contact Greeshma{% endblock %}
+{% block content %}
+<section class="inner-hero section-shell"><div class="container"><span class="eyebrow">LET'S START A CONVERSATION</span><h1>Say <span class="gradient-text">hello.</span></h1><p>Tell me a little about what you have in mind. I’ll be glad to hear from you.</p></div></section>
+<section class="section-shell section-pad"><div class="container contact-layout contact-page-layout">
+    <div class="contact-copy"><h3>Good things start with <span class="gradient-text">a hello.</span></h3><p>Send me a note using the form. It goes straight to my portfolio inbox.</p><div class="contact-links">
+        {% if profile and profile.email %}<a href="mailto:{{ profile.email }}"><span class="contact-link-icon">@</span><span><small>EMAIL</small>{{ profile.email }}</span><b>↗</b></a>{% endif %}
+        {% if profile and profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer"><span class="contact-link-icon">⌘</span><span><small>GITHUB</small>Explore my work</span><b>↗</b></a>{% endif %}
+        {% if profile and profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer"><span class="contact-link-icon">in</span><span><small>LINKEDIN</small>Let's connect</span><b>↗</b></a>{% endif %}
+    </div></div>
+    <div class="contact-form-wrap glass-card">{% include "main/_contact_form.html" %}</div>
+</div></section>
+{% endblock %}

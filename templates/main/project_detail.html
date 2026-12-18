@@ -1,0 +1,9 @@
+{% extends "main/base.html" %}
+{% block title %}{{ project.title }} — Greeshma{% endblock %}
+{% block content %}
+<section class="inner-hero section-shell"><div class="container"><a class="back-link" href="{% url 'projects' %}">← All projects</a><span class="eyebrow">A CLOSER LOOK</span><h1>{{ project.title }}</h1><p>{{ project.description }}</p><div class="tag-list">{% for technology in project.technology_list %}<span>{{ technology }}</span>{% endfor %}</div></div></section>
+<section class="section-shell section-pad"><div class="container project-detail-layout">
+    <div class="project-detail-art">{% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }} project preview">{% else %}<div class="project-art-fallback art-one"><span class="art-orbit orbit-a"></span><span class="art-orbit orbit-b"></span><span class="art-window"><i></i><i></i><i></i><b>{{ project.title|first|upper }}</b></span></div>{% endif %}</div>
+    <div class="project-detail-info glass-card"><span class="eyebrow">PROJECT DETAILS</span><h2>Built to be <span class="gradient-text">useful.</span></h2><p>{{ project.description }}</p><div class="project-detail-actions">{% if project.github_url %}<a class="button button-secondary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>{% endif %}{% if project.live_demo_url %}<a class="button button-primary" href="{{ project.live_demo_url }}" target="_blank" rel="noopener noreferrer">Open live demo ↗</a>{% endif %}{% if not project.github_url and not project.live_demo_url %}<p class="quiet-note">Repository and demo links have not been added yet.</p>{% endif %}</div></div>
+</div></section>
+{% endblock %}

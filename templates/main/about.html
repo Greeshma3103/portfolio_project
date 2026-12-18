@@ -1,0 +1,14 @@
+{% extends "main/base.html" %}
+{% block title %}About Greeshma — Developer Portfolio{% endblock %}
+{% block content %}
+<section class="inner-hero section-shell"><div class="container"><span class="eyebrow">A LITTLE MORE CONTEXT</span><h1>About <span class="gradient-text">{% if profile %}{{ profile.name }}{% else %}Greeshma{% endif %}.</span></h1><p>Curious mind. Computer science student. Builder of useful things.</p></div></section>
+<section class="section-shell section-pad"><div class="container about-page-grid">
+    <div class="about-page-image glass-card">{% if profile and profile.profile_image %}<img src="{{ profile.profile_image.url }}" alt="Portrait of {{ profile.name }}">{% else %}<span>{% if profile %}{{ profile.name|first|upper }}{% else %}G{% endif %}</span>{% endif %}</div>
+    <div class="about-page-copy"><span class="eyebrow">THE PERSON BEHIND THE PIXELS</span><h2>Thoughtful work starts with <span class="gradient-text">curiosity.</span></h2><p class="lead-copy">{% if profile %}{{ profile.about }}{% else %}I’m Greeshma, a computer science student drawn to the craft of building thoughtful software.{% endif %}</p>
+        {% if profile and profile.objective %}<div class="objective-note"><span class="note-star">✳</span><p>{{ profile.objective }}</p></div>{% endif %}
+        {% if profile and profile.problem_solving %}<p>{{ profile.problem_solving }}</p>{% endif %}
+        {% if profile and profile.interest_list %}<div class="tag-list">{% for interest in profile.interest_list %}<span>{{ interest }}</span>{% endfor %}</div>{% endif %}
+        <a class="button button-primary" href="{% url 'home' %}#contact">Let's connect <span>↗</span></a>
+    </div>
+</div></section>
+{% endblock %}
